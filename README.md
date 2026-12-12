@@ -4,11 +4,17 @@ Windows 相机照片、视频与 RAW 文件整理脚本，使用 PowerShell、Wi
 
 当前为早期测试版。文件传输自动化测试已通过；真实设备的日期元数据兼容性仍需更多测试。
 
-详细用法见 [使用说明](使用说明.md)。保持 BAT 和 PS1 文件在同一文件夹。
+**Windows 10 / 11 便携版** · [下载 v0.2.0 与 SHA-256 校验文件](https://github.com/cjwn/CameraMediaSort/releases/tag/v0.2.0)
+
+![CameraMediaSort 窗口正在按日期归档，显示文件进度和剩余时间](docs/screenshot.png)
+
+详细用法见 [使用说明](使用说明.md)。
 
 ## 快速开始
 
-双击 `CameraMediaSort.bat` 打开 Windows 原生窗口，选择 Source（源文件夹）和 Destination（目标文件夹），点 Preview 预览，点 Start 执行。默认 Move（移动），可选 Copy（复制）；Subfolders 包含子文件夹，Robocopy staging 启用暂存模式。路径输入框也支持拖入文件夹。
+解压便携版 ZIP，双击 `CameraMediaSort.exe` 打开窗口。使用源码时，可双击 `CameraMediaSort.bat`。选择 Source（源文件夹）和 Destination（目标文件夹），点击 Preview 预览，双击日期行可查看文件列表，再点击 Start 执行。默认 Move（移动），也可选 Copy（复制）。Subfolders 包含子文件夹，Robocopy staging 启用暂存模式。
+
+窗口和 SD 卡任务栏图标显示当前阶段的预计剩余时间。普通模式可用 Stop 和 Resume 停止并继续最近一次任务，继续时会重新扫描源目录并纳入新拍的素材。
 
 窗口显示扫描数量、日期分析进度、元数据读取次数和运行时间，传输时显示已完成文件数、容量、平均速度。日期摘要分列显示计划数量和已完成数量。普通传输在每个文件完成后更新进度，大文件传输中可能暂时停住。移动任务启动前会要求确认。
 
