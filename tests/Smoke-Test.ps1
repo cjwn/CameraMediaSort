@@ -56,6 +56,11 @@ function Invoke-Case([string]$Name,[string]$Mode,[switch]$Preview,[switch]$Robo,
     Assert-True ($state.Stage -eq 'Complete' -and $state.Done -eq 5 -and $state.Total -eq 5) "$Name completion progress"
     $folderCount = ($state.Folders | Measure-Object Count -Sum).Sum
     Assert-True ($folderCount -eq 5) "$Name folder counts"
+    Assert-True (($state.Folders | Measure-Object Completed -Sum).Sum -eq 5) "$Name completed folder counts"
+    $audit = @(Get-Content -LiteralPath $state.AuditFile -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json })
+    Assert-True (@($audit | Where-Object Event -eq 'TransferCompleted').Count -eq 5) "$Name audit missing transfers"
+    Assert-True (($audit | Where-Object Event -eq 'RunFinished').Skipped -eq 1) "$Name skipped count incorrect"
+    Assert-True ($state.Mode -eq $Mode) "$Name requested mode changed"
     $outputs = @(Get-ChildItem -LiteralPath $fixture.Dest -File -Recurse)
     Assert-True ($outputs.Count -eq 5) "$Name output file count"
     foreach ($file in $outputs) {
@@ -69,8 +74,7 @@ function Invoke-Case([string]$Name,[string]$Mode,[switch]$Preview,[switch]$Robo,
       & powershell.exe @argsList *> (Join-Path $fixture.Root 'repeat.log')
       Assert-True ($LASTEXITCODE -eq 0) "$Name repeated copy failed"
       $repeated = @(Get-ChildItem -LiteralPath $fixture.Dest -File -Recurse)
-      Assert-True ($repeated.Count -eq 10) "$Name repeat overwrote files"
-      Assert-True (@($repeated | Where-Object BaseName -like '* (1)').Count -eq 5) "$Name collision suffixes missing"
+      Assert-True ($repeated.Count -eq 5) "$Name duplicate copies were created"
       foreach ($file in $repeated) {
         $original = ($file.BaseName -replace ' \(1\)$','') + $file.Extension
         Assert-True ((Get-FileHash -LiteralPath $file.FullName).Hash -eq $fixture.Hashes[$original]) "$Name repeated content mismatch"

@@ -5,6 +5,8 @@ _media_sort_incoming_*/
 .tools/
 .publish/
 *.log
+logs/
+/dist/
 .env
 .env.*
 *.pem
